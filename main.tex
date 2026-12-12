@@ -1,0 +1,1025 @@
+\documentclass[11 pt]{amsart}
+
+\usepackage[margin=1.3in]{geometry}
+
+\usepackage{biblatex}
+\addbibresource{references.bib}
+\usepackage{subcaption}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsxtra}
+\usepackage[all,2cell]{xy}
+\usepackage{verbatim}
+\usepackage{color}
+\usepackage[unicode=true, pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,
+ breaklinks=false,
+ backref=false,
+ colorlinks=true,
+ linkcolor=blue,
+ citecolor=blue,
+ urlcolor=blue,
+ final
+]{hyperref}
+
+
+\usepackage{bookmark}
+
+
+\usepackage[capitalise]{cleveref}
+\newcommand{\fref}{\cref}
+\newcommand{\Fref}{\Cref}
+\newcommand{\prettyref}{\cref}
+\newcommand{\newrefformat}[2]{}
+
+
+
+\theoremstyle{plain}   % This is the default, anyway
+\newtheorem{thm}{Theorem}[section] % numbered theorem
+\makeatletter\let\c@thm\c@thm\makeatother
+\newtheorem{cor}{Corollary}[section]
+\makeatletter\let\c@cor\c@thm\makeatother
+\newtheorem{lemma}{Lemma}[section]
+\makeatletter\let\c@lemma\c@thm\makeatother
+\newtheorem{prop}{Proposition}[section]
+\makeatletter\let\c@prop\c@thm\makeatother
+\newtheorem{claim}{Claim}[section]
+\makeatletter\let\c@claim\c@thm\makeatother
+\newtheorem{conj}{Conjecture}[section]
+\makeatletter\let\c@conjecture\c@thm\makeatother
+
+
+
+
+\newtheorem*{unnumberedtheorem}{Theorem}  % unnumbered theorem
+\newtheorem*{unnumberedcorollary}{Corollary}
+\newtheorem*{unnumberedlemma}{Lemma}
+\newtheorem*{unnumberedproposition}{Proposition}
+\newtheorem*{unnumberedclaim}{Claim}
+
+\theoremstyle{definition}
+
+\newtheorem{defn}{Definition}[section]
+\makeatletter\let\c@defn\c@thm\makeatother
+\newtheorem{const}{Construction}[section]
+\makeatletter\let\c@const\c@thm\makeatother
+\newtheorem{notn}{Notation}[section]
+\makeatletter\let\c@notn\c@thm\makeatother
+\newtheorem{outline}{Proof Outline}[section]
+\makeatletter\let\c@outline\c@thm\makeatother
+
+
+\theoremstyle{remark}
+
+\newtheorem{rem}{Remark}[section]
+\makeatletter\let\c@rem\c@thm\makeatother
+\newtheorem{ex}{Example}[section]
+\makeatletter\let\c@ex\c@thm\makeatother
+\newtheorem{observation}{Observation}[section]
+\makeatletter\let\c@observationn\c@thm\makeatother
+
+\newtheorem*{unnumberedtheoremremark}{Remark}
+\newtheorem*{unnumberedtheoremexample}{Example}
+\newtheorem*{unnumberedtheoremdefinition}{Defintion}
+
+\makeatletter
+\let\c@equation\c@thm
+\numberwithin{equation}{section}
+\makeatother
+
+
+ %Cleveref definitions
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{thm}{Theorem}{Theorems}
+\crefname{defn}{Definition}{Definitions}
+\crefname{notn}{Notation}{Notations}
+\crefname{const}{Construction}{Constructions}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{rem}{Remark}{Remarks}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{equation}{Diagram}{Diagrams}
+\crefname{ex}{Example}{Examples}
+
+
+\newcommand{\BV}{\mathbf{V}}
+\newcommand{\BF}{\mathbf{F}}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\II}{\mathbb{I}}
+
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\zzero}{\vec{0}}
+
+\newcommand{\abs}[1]{\left| #1 \right|}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\tikzstyle{V}=[draw, fill =black, circle, inner sep=0pt, minimum size=2pt]
+\newcommand\TikZ[1]{\begin{matrix}\begin{tikzpicture}#1\end{tikzpicture}\end{matrix}}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{intersections,through,backgrounds,fit,calc,shapes,positioning,fillbetween}
+ \usetikzlibrary{arrows.meta} % LaTeX and plain TeX when using TikZ
+
+
+\newenvironment{psmallmatrix}
+  {\left(\begin{smallmatrix}}
+  {\end{smallmatrix}\right)}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\phi}{\varphi}
+\newcommand{\vep}{\varepsilon}
+
+\DeclareMathOperator{\nul}{nullity}
+\DeclareMathOperator{\dop}{d}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\tri}{\triangle}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\pyr}{pyr}
+\DeclareMathOperator{\verts}{vert}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\lin}{Lin}
+\newcommand{\mand}{\quad\text{and}\quad}
+\newcommand{\mst}{\quad\text{such that}\quad}
+\newcommand{\mwhere}{\quad\text{where}\quad}
+\newcommand{\ans}{\parskip \textbf{Answer: }}
+\newcommand{\mtext}[1]{\quad\text{#1}\quad}
+\newcommand{\rzero}{\mathbf{0}}
+\newcommand{\rone}{\mathbf{1}}
+\newcommand{\meet}{\sqcap}
+\newcommand{\join}{\sqcup}
+\renewcommand{\w}{\omega}
+\renewcommand{\a}{\alpha}
+\renewcommand{\b}{\beta}
+\renewcommand{\d}{\delta}
+\renewcommand{\span}{\text{span}}
+
+%\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+%\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+
+
+
+
+\title{The Kapranov-Voevodsky Conjecture (DRAFT)}
+
+\author{Riley Wood}
+\pagestyle{plain}
+
+\parindent0pt
+\parskip4pt
+
+
+\begin{document}
+
+\iffalse
+\begin{abstract}
+todo
+\end{abstract}
+\fi
+
+\maketitle
+
+\section{Introduction}
+This project explores the circumstances under which a polytope gives rise to a pasting diagram.
+We begin with the notions of pasting diagrams (they have been formalized a number of ways) and discuss the original intuition for why they look like polytopes.
+Next we formalize this intuition with a description of frames and orientations, and describe cellular strings and loops, which would give rise to malformed pasting diagrams.
+Finally we prove that there exist framed polytopes which do not give rise to a pasting (by giving an example!) and we construct a polytope which does not give rise to a pasting for any frame.
+
+{
+\color{red}\cref{diagrams} have been drafted, as has some of the narrative around \cref{Orientation}, although I have not spent enough time to fully get this one yet. We can chat about it on Wednesday, but I hope to crack why that lines up with my intuition about an orientation before then.}
+
+\section{Pasting Diagrams}
+\label{diagrams}
+
+%Important citations here are Johnson21 for the book and Johnson89 for the paper that is bad. Steiner04 for the def we use. Of course Riehl16 
+
+This section explores the intuition behind pasting diagrams and some of the requirements we might like to place on them before giving a definition based on that of \cite{Steiner04}.
+Much of the approach to introducing pasting diagrams was inspired by \cite{Johnson21}, and the definitions for the properties of a chain complex came from \cite{LaplanteET25}.
+
+
+We can think of the pasting diagram as encoding possible compositions of morphisms in our category.
+In the case of 1-categories this information is not incredibly interesting, a diagram like \cref{fig:line} 
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (2, 0) {$Y$};
+  \draw[->] (X) -- node [above, pos=0.5] {$f$}  (Y);
+  \node (Z) at (4, 0) {$Z$};
+  \draw[->] (Y) -- node [above, pos = 0.5] {$g$} (Z);
+  \node (W) at (6, 0) {$Z$};
+  \draw[->] (Z) -- node [above, pos = 0.5] {$h$} (W);
+\end{tikzpicture}
+\caption{A pasting diagram of $1$-cells}
+\label{fig:line}
+\end{figure}
+tells us that we might write a morphism $h(gf)$ or $(hg)f$. 
+This is simply our associativity axiom, not a particularly challenging statement to write without the diagram, but this example demonstrates how a pasting diagram encodes possible compositions of morphisms.
+Importantly we will always want our diagrams to give us the same result regardless of the order we choose to perform our compositions.
+This means that if we were in a categorical setting without associativity, the above diagram might be invalid, even if there are valid compositions $h(gf) \neq (hg)f$.
+
+These diagrams encode substantially more complex information in the $2$-categorical setting, because we must encode both modes of composition for $2$-cells.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (3, 0) {$Y$};
+  \draw[->] (X) edge[bend left = 70] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->] (X) edge[bend right = 0] node (f') [above, pos=0.5] {$f'$}  (Y);
+  \draw[->] (X) edge[bend right = 70] node (f'') [below, pos=0.5] {$f''$}  (Y);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  \draw[-{implies[]},double distance = 1.5pt] ($($(f'')!.5!(f')$)!.2cm!(f')$) to node [right, pos = 0.5] {$\alpha'$}($($(f'')!.5!(f')$)!.2cm!(f'')$) ;
+  \node (Z) at (6, 0) {$Z$};
+  \draw[->] (Y) to[bend right]  node (g') [below, pos = 0.5] {$g'$} (Z);
+  \draw[->] (Y) to[bend left]  node (g) [above, pos = 0.5] {$g$} (Z);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(g')!.5!(g)$)!.2cm!(g)$) to node [right, pos = 0.5] {$\beta$}($($(g')!.5!(g)$)!.2cm!(g')$) ;
+\end{tikzpicture}
+\caption{Horizontal and vertical composition}
+\label{fig:composition}
+\end{figure}
+In \ref{fig:composition} we have $2$-cells $\a$, $\b$, and $\a'$.
+\[
+  f \xrightarrow{\a} f' \quad f' \xrightarrow{\a'} f'', \mand g \xrightarrow{\b} g'.
+\]
+A vertical composition $\a\a'$ functions similar to our usual notion of function composition, giving us a morphism
+\[
+  f \xrightarrow{\a\a'} f''.
+\]
+Unlike our previous ideas of composition, in a $2$-category we can also compose horizontally, written $ * $ which gives us a 2-cell
+\[
+  gf \xrightarrow{\a*\b} g'f'.
+\]
+With another type of composition, our pasting diagrams can grow into $2$ dimensions
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (3, 1.5) {$Y$};
+  \node (Z) at (3, -1.5) {$Z$};
+  \draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->] (X) edge[bend right = 0] node (g) [below, pos=0.5] {$g$}  (Z);
+  \draw[->] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {$h$}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  \draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \node (W) at (6, 0) {$W$};
+  \draw[->] (Z) to[bend right = 0]  node (i) [below, pos = 0.5] {$j$} (W);
+  \draw[->] (Y) to[bend left = 0]  node (j) [above, pos = 0.5] {$i$} (W);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.2cm!(Y)$) to node [above right, pos = 0.5] {$\b$}($($(Y)!.5!(i)$)!.5cm!(i)$) ;
+\end{tikzpicture}
+\caption{Horizontal and vertical composition}
+\label{fig:diamond}
+\end{figure}
+
+It is useful to think about $2$-categorical pasting diagrams as encoding possible vertical compositions of the $2$-cells in the diagram composed with appropriate identities.
+In \cref{fig:diamond} we see a relationship between $2$-cells $\a$ and $\b$, and our diagram encodes the following vertical composition of these $2$-cells:
+\[
+  if \xrightarrow{\;I_i * \alpha\;} (ih)g \xrightarrow{\;\beta * I_g\;} jg.
+\]
+The $2$-cells we are vertically composing can be shown individually as pasting diagrams as in \cref{fig:diamonds}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture} [scale = 0.75]
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (3, 1.5) {$Y$};
+  \node (Z) at (3, -1.5) {$Z$};
+  \draw[->, red] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->,blue] (X) edge[bend right = 0] node (g) [below, pos=0.5] {$g$}  (Z);
+  \draw[->,blue] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {$h$}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  \draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \node (W) at (6, 0) {$W$};
+  %\draw[->] (Z) to[bend right = 0]  node (i) [below, pos = 0.5] {$j$} (W);
+  \draw[->] (Y) to[bend left = 0]  node (j) [above, pos = 0.5] {$i$} (W);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.2cm!(Y)$) to node [above right, pos = 0.5] {$\b$}($($(Y)!.5!(i)$)!.5cm!(i)$) ;
+\end{tikzpicture} \qquad
+\begin{tikzpicture} [scale = 0.75]
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (3, 1.5) {$Y$};
+  \node (Z) at (3, -1.5) {$Z$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->] (X) edge[bend right = 0] node (g) [below, pos=0.5] {$g$}  (Z);
+  \draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {$h$}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \node (W) at (6, 0) {$W$};
+  \draw[->, blue] (Z) to[bend right = 0]  node (i) [below, pos = 0.5] {$j$} (W);
+  \draw[->, red] (Y) to[bend left = 0]  node (j) [above, pos = 0.5] {$i$} (W);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.2cm!(Y)$) to node [above right, pos = 0.5] {$\b$}($($(Y)!.5!(i)$)!.5cm!(i)$) ;
+\end{tikzpicture} 
+\caption{$2$-cells $\a * I_j$ and $I_g * \b$ with sources and targets highlighted in red and blue respectively}
+\label{fig:diamonds}
+\end{figure}
+
+We will always want pasting diagrams to break down so that we have some vertical composition of $2$-cells which have identities attached to them.
+In the higher categorical setting, we will have additional ``directions" of composition, so our diagrams will look like composition in direction $n$, of composites in direction $n-1$ and so on.
+We will also want our definition to capture some notion of shared direction, that is if we instead drew our diamond diagram with $\a$ mapping in the other direction (i.e. $hg \xrightarrow{\a} f$), the result should not be a pasting diagram.
+Generally our ideas about breaking down diagrams and having correct direction will be handled with a notion of ``sources" and ``targets", which represent the domain and codomain of our $2$-cells.
+In \cref{fig:diamonds} we can see that the source for $\a$ is $f$ and the target is $gh$; a number of further observations will be useful to motivate our definition:
+\begin{enumerate}
+  \item The source and target for $\a$ partition the $1$-cells $\{f, g, h\}$ which form the boundary of $\a$ in the diagram, and the same is true for $\b$.
+  \item The source and target are pasting diagrams of $1$-cells.
+  \item Our composition ($\a * \b$) presents an ordering of the $2$-cells such that there is an edge in the target of $\a$ which is in the source of $\b$.
+
+\end{enumarate}
+
+These observations will remain true in the general definition, and from (2) a notion of why we might relate these diagrams to polytopes emerges.
+In the higher-categorical setting, an $n$-cell will always have as it's boundary $n-1$-cells just as we see $n$-faces have as their boundaries $n-1$-faces when looking at polytopes.
+
+
+\iffalse
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node (X) at (0,-1.5) {$Y$};
+  \node (V) at (0,1.5) {$X$};
+  \node (Y) at (3, 1.5) {$Z$};
+  \node (Z) at (3, -1.5) {$W$};
+  \draw[->] (X) edge[bend left = 0] node (f) [above left, pos=0.5] {$h$}  (Y);
+  \draw[->] (X) edge[bend right = 0] node (g) [below, pos=0.5] {$i$}  (Z);
+  \draw[->] (Y) edge[bend right = 0] node (h) [right, pos=0.2] {$j$}  (Z);
+  \draw[->] (X) edge[bend left = 0] node (k) [above left, pos=0.5] {$f$}  (V);
+  \draw[->] (V) edge[bend left = 0] node (l) [above left, pos=0.5] {$g$}  (Y);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(V)!.5!(f)$)!.3cm!(V)$) to node [above right, pos = 0.5] {$\a$}($($(V)!.5!(f)$)!-.4cm!(V)$) ;
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(g)$)!.5cm!(Y)$) to node [below right, pos = 0.5] {$\b$}($($(Y)!.5!(g)$)!1cm!(g)$) ;
+  \node (W) at (6, 0) {$V$};
+  \draw[->] (Z) to[bend right = 0]  node (n) [below, pos = 0.5] {$l$} (W);
+  \draw[->] (Y) to[bend left = 0]  node (i) [above, pos = 0.5] {$k$} (W);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(i)!.5!(Z)$)!.5cm!(i)$) to node [below right, pos = 0.5] {$\gamma$}($($(i)!.5!(Z)$)!.2cm!(Z)$) ;
+\end{tikzpicture}
+\caption{A pasting diagram with 2 vertical composites}
+\label{fig:multiple}
+\end{figure}
+
+The diagram in \cref{fig:multiple} can be composed as
+\begin{align*} 
+ & kgf \xrightarrow{\gamma*1_{gf}} ljgf \xrightarrow{1_{lj} * \a} ljh \xrightarrow{1_l * \b } li, \quad \text{or}\\
+&kgf \xrightarrow{1_{k} * \a} kh \xrightarrow{\gamma*1_{h}} ljh \xrightarrow{1_l * \b } li.
+\end{align*}
+and we may recall from our earlier note 
+\fi
+As a final note before presenting our definition of a pasting diagram, we note that these diagrams are necessarily loop-free,
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node (X) at (0,0) {$X$};
+  \node (Y) at (3, 0) {$Y$};
+  \draw[->] (X) edge[bend left = 30] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->] (Y) edge[bend left = 30] node (f') [above, pos=0.5] {$g$}  (X);
+\end{tikzpicture}
+\caption{Pasting diagram with a loop}
+\label{fig:loop}
+\end{figure}
+as in \cref{fig:loop} it is unclear if we are representing $f$, $g$, $fg$, $gf$, or any other number of possible composites.
+These composites do not give us the same morphism, so our diagram no longer satisfies that property that there is a unique composition.
+This will be a problem even if the loop is not in $1$-cells, so we will require our diagrams in higher categories be loop-free in the $n$-cells for any $n$.
+
+The notions of a pasting diagram which we have outlined above have been formalized in a number of ways, but in keeping with the work of Laplante et al.  on relating pasting diagrams and polytopes, we use the definition from \cite{Steiner04} which is based on a chain complex.
+\begin{defn}\label{chain complex}
+  An \emph{augmented chain complex} is an $\NN$-graded abelian group $C = \{C_n\}_{n \in \NN}$ with boundary and augmentation maps 
+  \[\ZZ \xleftarrow{\vep} C_0 \xleftarrow{\partial} C_1 \xleftarrow{\partial} C_2 \xleftarrow{\partial} \cdots\]
+  such that $\partial \circ \partial = \vep \circ \partial = 0$.
+\end{defn}
+
+The elements of $C_n$ are called $n$-chains, and the $n$-cells of our pasting diagram will emerge from $C_n$.
+
+\begin{defn}\label{based}
+  An augmented chain complex is \emph{based} when there is an $\NN$ graded set
+  \[
+    B = \{B_n\}_{n \in \NN}
+  \]
+  such that for every $n \in \NN$, $B_n$ is a basis for $C_n$, and $\vep(b) = 0$ for $b \in B_0$.
+\end{defn}
+
+This definition gives us a basis for every $C_n$, but also ensures that our augmentation map $\vep$ sends all basis elements to $0$.
+The idea is that when presented with a based augmented chain complex, we can use the basis $B_n$ to represent the $n$-cells in our pasting diagram.
+I don't really know that the rest of the group structure does anything for us other than maybe supporting $\partial$.
+
+For an element $c \in C$, we can write $\partial c = \partial^+ c - \partial^- c$ such that the elements of $\partial ^+ c$ and $\partial^-c $ are all positive.
+In this context we can return to the sources and targets of $n$-cells as shown in \cref{fig:diamonds} and think of $\partial^+c$ as giving us the sources of our $n$-cell $c$ while $\partial^- c$ gives us the targets.
+
+\begin{defn}\label{characteristic}
+  In an augmented chain complex $C$, an element $c \in C$ has a \emph{characteristic map} if for $\d \in \{-, +\}$, and 
+  \[\partial c = \partial^+c - \partial^-c\]
+  there is a map
+  \[
+    \langle c \rangle_k^\d = 
+    \begin{cases}
+      \partial^\d c & k = n-1,\\
+      \partial^\d \langle c \rangle ^\d_{k+1} & k < n-1\\
+    \end{cases}
+  \]
+  such that $\vep \langle c \rangle _0 ^\d = 1$.
+\end{defn}
+ Applying this idea to some $c$ which is a basis element i.e. an $n$-cell in our diagram, we can see that $\langle c \rangle ^+ _k$ will on the first iteration give us the source of $c$ as an element of $C_{n-1}$, then the source of $c$'s source as an element in $C_{n-2}$ and so on until we reach an element in $C_k$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture} [scale = 0.75]
+  \node (Y) at (3, 1.5) {$Y$};
+  \node (Z) at (3, -1.5) {$Z$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \node (W) at (6, 0) {$W$};
+  \draw[->, blue] (Z) to[bend right = 0]  node (i) [below, pos = 0.5] {} (W);
+  \draw[->, red] (Y) to[bend left = 0]  node (j) [above, pos = 0.5] {} (W);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.5cm!(Y)$) to node [above right, pos = 0.6] {$\b$}($($(Y)!.5!(i)$)!.75cm!(i)$) ;
+\end{tikzpicture} \qquad
+\begin{tikzpicture} [scale = 0.75]
+  \node (Y) at (3, 1.5) {$Y$};
+  \node (Z) at (3, -1.5) {\color{red}$Z$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  \draw[->] (Z) edge[bend right = 0] node (h) [right, pos=0.5] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \node (W) at (6, 0) {\color{blue}$W$};
+  \draw[->] (Y) to[bend left = 0]  node (j) [above, pos = 0.5] {} (W);
+\end{tikzpicture} 
+\caption{Source and target of the $2$-morphism $\b$ and its source $\partial^+ (\b)$}
+\label{fig:repeatSources}
+\end{figure}
+
+\begin{defn}\label{unital}
+  A basis $B$ for an augmented chain complex $C$ is \emph{unital} if every basis element has a characteristic map 
+\end{defn}
+
+The unital condition tells us that when we apply this repeated source/target operation to any element of our basis, we should end up with an element of $C_0$ which is in $B_0$.
+This is important for defining pasting diagrams, as the non-basis elements of $C_n$ are not meaningful to the pasting diagram itself, so if our $1$-cell can ever have an element of $C_0$ as it's source which is not a basis element, it will be unclear how to write that relationship in a pasting diagram.
+
+The last ingredient in our definition is a condition that there be no loops in our diagrams.
+This is achieved via a relation $<_k$, defined $b <_k b'$  if and only if a basis element with nonzero coefficient is shared by $\langle b \rangle^+_k$ and $\langle b' \rangle^-_k$. 
+This tells us that $b <_k b'$ if the sources of $b'$ and the targets of $b$ share at least one $k$-cell, in this way oberservation (3) from abvoce is captured by this ordering.
+
+\begin{defn}\label{loopfree}
+  We call the basis $B$ of an augmented chain complex $C$ \emph{loop-free} if the relation $<_k$ is antisymmetric for all $k \geq 0$.
+\end{defn}
+
+We are now ready to define pasting diagrams, shortening the name in the parlance of \cite{LaplanteET25}.
+
+\begin{defn}\label{Steiner}
+  A \emph{Steiner Diagram} is an augmented chain complex with a loop-free unital basis.
+\end{defn}
+
+As we observed previously, the structure of pasting diagrams is reminiscent of polytopes, and Kapranov and Voevodsky conjectured in \cite{KapranovVoevodsky91} that all polytopes, equipped appropriately with sources and targets, will give us a pasting diagram.
+With \cref{Steiner} in hand, this conjecture can be clarified somewhat, we should like the $n$-faces of a polytope to define our $n$-cells in $C_n$, while the sources and targets assigned to each face will define $\partial^+$ and $\partial^-$.
+In the interest of formalizing this conjecture, how to assign sources and targets to our $n$-faces will be our next topic.
+
+\section{Frames, Orientations, and Cellular strings}
+This section explores how we apply orientations to polytopes in order to arrive at sources and targets, then examines cellular strings and loops before giving a condition on framed polytopes which is both necessary and sufficient for them to generate a Steiner diagram. This section is based in it's entirety on the work of Laplante et al. in \cite{LaplanteET25}.
+
+In order to assign sources and targets to the $n$-faces of a polytope, we first must define an orientation on the affine hull of that $n$-face.
+
+\begin{defn}\label{Orientation}
+  For a (finite dimensional) vector space $V$ over $\RR$, we consider the image of the $n$-fold tensor product $V^{\otimes n}$ under the quotient of the exterior tensor algebra
+  \[\RR \oplus V \oplus V^{\otimes 2} \oplus \cdots\]
+  by the ideal generated by $v \otimes v$ for all $v \in V$.
+  The generators of the image of $V^{\otimes n}$ form two equivalence classes under the relation
+  \[
+    \b \sim \b' \iff \text{there is some $\lambda>0$ such that } \b = \lambda\b'
+  \]
+  and an \emph{orientation} is a choice of one of these two equivalence classes.
+\end{defn}
+
+A generator for $V^{\tensor n}$ will look like an $n$-tuple of vectors $v_1, \ldots, v_n \in V$, but under the quotient by $v \otimes v$, our representatives can all be written as $n$-tuples of orthogonal vectors.
+These representatives can all be chosen such that our generator is of the form
+\[
+  \lambda_1 e_{\sigma(1)} \otimes \lambda_2 e_{\sigma(2)} \otimes \cdots \otimes \lambda_n e_{\sigma(n)}
+  \]
+  where $\sigma$ is a permutation on $[n]$.
+  Then bilinearity allows us to extract the $\lambda_i$s into a single scalar term $\b$, and reorder the $e_{\sigma(i)}$s to be in the typical order.
+  When we perform this reordering we pick up a negative if $\sigma$ is odd, so that our representatives will be of the form
+  \[{\text{sgn}(\sigma)}\b e_1 \otimes e_2 \otimes \cdots \otimes e_n.\]
+  Now when our relation allows us to disregard $\b$, so that our equivalence classes are determined purely by the sign of $\sigma$.
+
+  For $\RR^2$, this model gives us orientations represented by $e_1 \otimes e_2$ and $- e_1 \otimes e_2$, or equivalently $e_2 \otimes e_1$.
+
+\begin{defn}\label{FOrientation}
+  An orientation on a polytope $P$ is a choice of orientation for the linear span $\lin(F)$ for every face $F \subseteq P$, such that faces of dimension $0$ have the orientation $1 \in \RR$ assigned to them.
+\end{defn} 
+
+The orientation associated with a face $F$, written $\b_F$, will allow us to determine sources and targets for the $n$-cell which we shall associate to that face.
+
+\begin{defn}\label{SourceTarget}
+  For a facet $F \subseteq P$ with functional $c \in (\RR^n)^*$ that maximizes on $F$ with $cf = 0$ for $f \in F$, we say that $F$ is a \emph{source} (resp. \emph{target}) if there exists some $v \in \lin(P)$ such that $cv < 0$ (resp. $cv > 0$) and $\b_F \wedge v \sim \b_P$ (with the same relation $\sim$ as above). 
+\end{defn}
+
+The idea is that we can take the orientation $\b_F$ on our facet and look at what vector we need to add to it in order to end up with the same orientation as $P$.
+If that vector points into the polytope (if $cv < 0$) then we say $F$ is a source, and if it points out of the polytope we say it is a target.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture} [scale = 0.75]
+  \coordinate (Y) at (0, 0)
+  \coordinate (Z) at (1, 3);
+  \coordinate (W) at (3, 1);
+
+    \node at (Y) [below left] {$a$};
+    \node at (Z) [above] {$b$};
+    \node at (W) [right] {$c$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  %\draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \draw[-, blue] (Z) to[bend right = 0]  node (i) [above right, pos = 0.5] {} (W);
+  \draw[-, red] (Y) to[bend left = 0]  node (B) [below, pos = 0.5] {} (W);
+  \draw[-, blue] (Z) to[bend right = 0]  node (A) [above left, pos = 0.5] {} (y);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Z)!.5!(B)$)!.6cm!(B)$) to node [below left, pos = 0.5] {$\alpha$}($($(Z)!.5!(B)$)!.2cm!(Z)$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.5cm!(Y)$) to node [above right, pos = 0.6] {$\b$}($($(Y)!.5!(i)$)!.75cm!(i)$) ;
+\end{tikzpicture} \qquad
+\begin{tikzpicture} [scale = 0.75]
+  \coordinate (Y) at (0, 0) {};
+  \coordinate (Z) at (1,3) {};
+  \coordinate (W) at (1.5, 0) {};
+  \draw[->] (Y) to node (h) [right, pos=0.95] {$(1, 3)$} (Z);
+  \draw[->] (Y) to[bend left = 0]  node (j) [above, pos = 0.95] {$(x, y)$} (W);
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f')!.5!(f)$)!.1cm!(f)$) to node [right, pos = 0.5] {$\alpha$}($($(f')!.5!(f)$)!.2cm!(f')$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+\end{tikzpicture} 
+\caption{Triangle $\conv(a, b, c)$ with sources and targets marked according to $\b_P = e_1 \otimes e_2$, $\b_{ab} = (1, 3)$, $\b_{ac} = (3,1)$, and $\b_{bc} = (1, -1)$.}
+\label{fig:triangle}
+\end{figure}
+
+In $\RR^2$, we can visualize this, say that we have a polytope $P$ given by vertices $a =(0,0), b= (1, 3),$ and $c =(3, 1))$ with orientation $\b_P = e_1 \otimes e_2$.
+Labeled in \cref{fig:triangle}, the facets $ab, ac,$ and $bc$ will have as orientations
+\[
+  \b_{ab} = (1, 3), \quad \b_{ac} = (3, 1), \quad \b_{bc} = (2, -2) \sim (1, -1).
+\]
+To complete $\b_{ab}$ we must add some vector $(x, y)$ such that
+\[
+  (1,3) \otimes (x, y) \sim (1,0)\otimes (0,1).
+\]
+This can be accomplished by using our quotient by $v \otimes v$ to rewrite
+\[
+  (1,3) \otimes (x, y) \sim (1, 3) \otimes (0, y-3x).
+\]
+Then to get the orientation $e_1 \otimes e_2$ we must have $y - 3x > 0$.
+The functional $c_A$ which expresses $A$ as a face is $c_A = (3, -1)$, so it is clear that
+\[
+  c_A(x, y) > 0
+\]
+which our condition tells us makes $A$ a target of $P$.
+This bit of algebra worked out nicely to determine any $\vec{x, y}$ which completes $\b_{ab}$ to $\b_P$ would point out of our polytope, it can be shown that this will always be the case i.e. that $F$ is a target of $P$ independent of the choice of vector which completes $\b_F$ \cite{LaplanteET25}.
+Similar work can be done for $ac$ and $bc$, which results in the marking of our triangle as in \cref{fig:triangle}.
+
+With the sources and targets for $P$ sorted out, we can imagine what the $2$-cell related to this face might look like, in this case drawn in as $\a$.
+We are still missing the directions for our $1$-cells, but these can be worked out by treating each facet as a polytope and repeating the above process.
+In order to make sure all of our directions line up properly, we introduce an ordered basis which can be used to determine orientation information for all faces of $P$.
+
+\begin{defn}\label{Framed Polytope}
+  A \emph{Framed Polytope} is a $d$-polytope $P$ with an ordered basis $B = b_1, b_2, \ldots b_n$ of $\RR^d$ such that the projection of any $k$-face $F \subseteq P$ onto the span of the first $k$ basis vectors is a linear isomorphism.
+\end{defn}
+
+As we observed earlier, our orientations are represented by ordered bases, the idea here is that we can reuse the same ordered basis for all faces of $P$.
+Each $k$-face $F \subseteq P$ will inherit an orientation from the frame. 
+To get the orientation on $F$, we consider the projection of $F$ onto $b_1, \ldots b_k$.
+Let 
+\[
+  \pi_k: \RR^d \to \lin(b_1, b_2, \ldots, b_k) \mtext {by taking} \pi_k(b_i) =
+   \begin{cases}
+      b_i & \text{ if $i<k$ }\\
+      0 & \text{otherwise}
+\end{cases}\]
+and extending linearly.
+Because we require projections of all $k$-faces onto the first $k$ basis vectors to be linear isomorphisms, $\pi_k$ will have an inverse for each face $F$, which we shall call $\sigma_k^{F}$. 
+For our orientation on $F$ we then take
+\[
+  \b_F = \sigma_k^{F}(b_1) \otimes \sigma_k^{F}(b_2) \otimes \cdots \otimes \sigma_k^{F}(b_k).
+\]
+This projection will then give us suitable orientations on our lower dimensional faces that we can equip every face with sources and targets.
+Using the sources and targets, we can interpret $P$ as a chain complex.
+
+\begin{defn}
+  For a framed polytope $P$ with orientation $\b$, the \emph{chain complex of $P$}, denoted $C(P, \b)$ is given by the free abelian groups generated by the faces of $P$, graded by dimension
+  \[
+    \ZZ \xleftarrow{\vep} \ZZ\{F \subseteq P \mid \dim(F) = 0\} \xleftarrow{\partial} \ZZ\{F \subseteq P \mid \dim(F) = 1\} \xleftarrow{\partial} \cdots.
+  \]
+  With the boundary map defined
+  \[
+    \partial(F) = \sum t(f) - \sum s(f).
+  \]
+\end{defn}
+
+To check that this is a chain complex we need to check the 0 conditions TODO maybe also say something about the faces being the basis elements.
+
+We can now revisit our notion that pasting diagrams and polytopes equipped with some sources and targets should look similar.
+This is captured by a 1991 conjecture
+\begin{conj}[Kapranov-Voevodsky]
+If $P$ is a framed polytope with orientation $\b$, then $C(P, \b)$ defines a Steiner Diagram.
+\end{conj}
+The original conjecture makes no mention of framed polytopes, but it can be shown that Kapranov and Voevodsky's construction is captured by what we have developed.
+Steiner diagrams are also absent from the conjecture, but the formalization of pasting diagrams from \cite{Johnson89} which was referenced has been shown to have ``certain shortcomings", so that restating the conjecture in terms of chain complexes is justified.
+
+We have already seen how a framed polytope can give rise to a chain complex, our next goal shall be to examine whether $C(P, \b)$ will always obey the conditions required to have a Steiner diagram.
+
+\subsection{Unitality}\\
+
+Demonstrating unitality requires us to show that every basis element has a characteristic map.
+As above these should be constructed through repeatedly taking $\partial^_$, the source boundary, or $\partial^+$, the target boundary until we find ourselves in $C_0$ where we must ensure we have a basis element TODO!.
+To accomplish this for $C(P, \b)$, we extend our notion of sources and targets for a $\ell$-face to all dimensions $k < \ell$.
+
+\begin{defn}\label{kSources}
+ For a face $F$ of a framed polytope $P$, the \emph{$k$-sources} $s_k(F)$ are defined by the faces in the boundary of $\pi_k(F)$ which are also sources of $\pi_k(P)$
+ \[s_k(F) =\partial(\pi_{k+1}(F)) \cap s(\pi_{k+1}(P))\]
+  where $\partial$ gives us the faces of codimension $1$ as we would expect.
+  Similarly the \emph{$k$-targets} of a face $F$ are
+  \[ t_k(F) =\partial(\pi_{k+1}(F)) \cap t(\pi_{k+1}(P)).\]
+\end{defn}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[t]{0.45\textwidth}
+  \centering
+\begin{tikzpicture} [scale = 0.75]
+  \coordinate (Y) at (0, 0);
+  \coordinate (Z) at (1, 3);
+  \coordinate (W) at (3, 1);
+
+    \node at (Y) [below left] {$a$};
+    \node at (Z) [above] {$b$};
+    \node at (W) [right] {$c$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  %\draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \draw[-] (Z) to[bend right = 0]  node (i) [above right, pos = 0.5] {} (W);
+  \draw[-] (Y) to[bend left = 0]  node (B) [below, pos = 0.5] {} (W);
+  \draw[-] (Z) to[bend right = 0]  node (A) [above left, pos = 0.5] {} (y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.5cm!(Y)$) to node [above right, pos = 0.6] {$\b$}($($(Y)!.5!(i)$)!.75cm!(i)$) ;
+
+  \draw[->] (-2, 0) to node [pos = 0.5, left] {$e_2$} (-2, 1);
+  \draw[->] (-2, 0) to node [pos = 0.5, below] {$e_1$} (-1, 0);
+  
+  \draw[|->] (.5, -.75) to node[pos = 0.5, left] {$\pi_1$} (.5, -2);
+
+  \draw[->] (-2, -2.5) to node [pos = 0.5, below] {$e_1$} (-1, -2.5);
+
+  \coordinate (a) at (0, -2.5);
+  \coordinate (b) at (1, -2.5);
+  \coordinate (c) at (3, -2.5);
+  \node at (a) [below] {$a$};
+  \node at (b) [below] {$b$};
+  \node at (c) [below] {$c$};
+  \draw (a) -- (c);
+
+  \node[circle, fill = red, inner sep = 0pt, minimum size = 0.1cm] at (a);
+  \node[circle, fill = black, inner sep = 0pt, minimum size = 0.1cm] at (b);
+  \node[circle, fill = blue, inner sep = 0pt, minimum size = 0.1cm] at (c);
+\end{tikzpicture} 
+\caption{Projection $\pi_1(P)$ showing $s(\pi_1(P))$ in blue and $t(\pi_1(P))$ in red.}
+\end{subfigure}%
+\qquad%
+\begin{subfigure}[t]{0.45\textwidth}
+\centering
+\begin{tikzpicture} [scale = 1]
+  \node[](Y) at (0, 0) {\color{red}$a$};
+  \node[] (Z) at (1, 3) {$b$};
+  \node[](W) at (3, 1) {\color{blue}$c$};
+
+  %\node at (Y) [below left] {$a$};
+  %\node at (Z) [above] {$b$};
+ % \node at (W) [right] {$c$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  %\draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  \draw[->, blue] (Z) to[bend right = 0]  node (i) [above right, pos = 0.5] {} (W);
+  \draw[->, red] (Y) to[bend left = 0]  node (B) [below, pos = 0.5] {} (W);
+  \draw[->, blue] (Y) to[bend right = 0]  node (A) [above left, pos = 0.5] {} (Z);
+  \draw[-{implies[]},double distance = 1.5pt] ($($(Z)!.5!(B)$)!.6cm!(B)$) to node [below left, pos = 0.5] {$\alpha$}($($(Z)!.5!(B)$)!.2cm!(Z)$) ;
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.5cm!(Y)$) to node [above right, pos = 0.6] {$\b$}($($(Y)!.5!(i)$)!.75cm!(i)$) ;
+\end{tikzpicture} 
+\caption{$0$ and $1$ sources and targets marked in the pasting diagram we get from $P$ with the frame $e_1, e_2$}
+\end{subfigure}
+\label{fig:triangleProjected}
+\caption{Identifying $0$-sources (blue) and $0$-targets (red)}
+\end{figure}
+
+Returning to our example from \cref{fig:triangle}, we have already found the $1$-sources and targets of $P$, but we are missing $s_0(P)$ and $t_0(P)$.
+Projecting $P$ onto $\lin(e_1)$ we can see in 
+\cref{fig:triangleProjected}
+that $a$ and $c$ are the faces in $\partial(\pi_1(P))$.
+The orientation of this projection is given by the first vector in our basis, $e_1$, and vertices are always assigned the orientation $1 \in \RR$ so that $\b_a$ and $\b_c$ must be completed with some positive scaling of $e_1$.
+This tells us that $a$ should be a source (as $e_1$ points into $\pi_1(P)$ from $a$), and that $c$ should be a target.
+Returning to our pasting diagram, we can mark the $0$-sources and targets of our $2$-cell given by $P$.
+Notice that the composite $1$-cells which make up the boundary of $P$ both take us from the $0$-source to the $0$-target, this is by design, and for any $\ell$-face $F$, we will want the $k$-source to be the domain of all $k+1$-composites which make up the $k+1$-source and target of $F$.
+
+\begin{thm}\label{thm:unital}
+  For a framed polytope $P$ with orientation $\b$, the chain complex $C(P, \b)$ will always have a unital basis given by the faces of $P$ graded by dimension.
+\end{thm}
+\begin{proof}
+  By the construction of $C(P, \b)$ the faces of $P$ graded by dimension give us a basis.
+  To see that the basis is unital, we first demonstrate that for a $d$-face of $P$, we can define $\langle F \rangle ^\d _k$ for $k <d$ as
+  \[\langle F \rangle ^\d_k = \begin{cases}
+    \sum s_k(F) & \text{if $\d = -$}\\
+    \sum t_k(F) & \text{if $\d = +$}
+  \end{cases}\]
+  The proof is nearly identical for sources and targets, so we shall focus on sources.
+  The first step is to show that the definition $\langle F \rangle^-_{d-1} = \partial^-(F)$ agrees with this formulation.
+Observe that
+  \[
+    \partial^{-}(F) = \sum s(F) = \sum s_{d-1}(F)
+  \]
+  as desired.
+  Now we proceed by induction on $\ell = d - k$, for $\ell \geq 1$ we wish to show that
+  \[
+    \partial^-(\sum s_{d-\ell}(F)) = \sum s_{d-\ell-1}(F).
+  \]
+  There are two things to demonstrate: 
+\begin{enumerate} 
+\item If a $d-\ell-1$ face of $F$ is not in the boundary $\partial(\sum s_{d-\ell}(F))$, then it is not $d-\ell-1$ source of $F$.
+\item A face is a source of $s_{d-\ell}(F)$ if and only if it is a face in $s_{d-\ell-1}(F)$.
+\end{enumerate}
+
+  Call $S = s_{d-\ell}(F)$, and consider the projection $\pi_{d-\ell}(S)$.
+  A $d-\ell-1$ face $T \in S$ will be either the intersection of two $d-\ell$ faces $U_1, U_2 \in S$, or appear on the boundary $\partial(S)$.
+  Assume that we have $T$ not in the boundary so that $T = U_1 \cap U_2$, then
+  \[
+    \pi_{d-\ell}(U_1) \cap \pi_{d-\ell}(U_2) = \pi_{d-\ell}(T).
+  \]
+  Thus $\span(\pi_{d-\ell}(T))$ separates $\pi_{d-\ell}(U_1)$ and $\pi_{d-\ell}(U_2)$. 
+  This tells us that a vector $v$ which points into the projection of $U_1$ must point out of the projection of $U_2$.
+  Put more formally, for $c_1$ and $c_2$ functionals maximizing at $0$ on $\pi_{d-\ell}(T)$ in $\pi_{d-\ell}(U_1)$ and $\pi_{d-\ell}(U_2)$ respectively,   if $c_1v > 0$ then $c_2v < 0$ and if $c_1v < 0$ then $c_2v > 0$.
+  
+  Because the orientations of $\pi_{d - \ell}(U_1)$ and $\pi_{d-\ell}(U_2)$ are both given by the first $d - \ell$ basis vectors of our frame $\b$, any vector $v$ which gives us
+  \[
+  \b_{\pi_{d-\ell}(T)} \wedge v \sim\b_{\pi_{d-\ell}(U_1)} \mtext{also gives}\b_{\pi_{d-\ell}(T)}\wedge v\sim b_{\pi_{d-\ell}(U_2)}.
+\]
+
+  Thus if adding $v$ would make $\pi_{d-\ell}(T)$ a source in $\pi_{d-\ell}(U_1)$ then it must be a target in $\pi_{d-\ell}(U_2)$ and vice versa.
+  Hence if $\pi_{d-\ell}(T)$ does not belong to the boundary, it will not appear as a source in $\partial^-(\sum S)$ as it will appear with both positive and negative sign.
+  
+  Now assume that $T$ appears in the boundary $\partial(S)$, and recall from our definition that $s_{d-\ell-1}(F)$ will be those faces in $\partial(S)$ which are sources of $S$, the if and only if follows immediately.
+
+  With our $\langle F \rangle ^\d _k$ defined, it remains to check that $\vep \langle F \rangle ^\d _0 = 1$.
+  As we just explored, $\langle F \rangle ^d _0$ will be the $0$-source/target of $F$.
+  The $0$-source and target must live on the boundary of $\pi_1(F)$, which is linearly isomorphic to the line $\lin(b_1)$, this $s_0(F)$ and $t_0(F)$ must appear as vertices in $\pi_1(F)$.
+  Because $\pi_1$ is a linear isomorphism on any $1$-face of $F$, the $0$-faces of $\pi_1(F)$ must also be $0$-faces of $F$
+  \footnote{TODO: is this actually true...?}
+  , so $s_0(F)$ and $t_0(F)$ are vertices, and hence $\vep\langle F \rangle^\d_0 = 1$ and our basis is unital.
+
+\end{proof}
+
+TODO check if sources are $-$ or $+$ consistently (- is SOURCE)
+
+  \subsection{Loop-Free}
+ The last obstacle to proving \cref{conjecture} is the condition that our basis of $C(P, \b)$ is loop-free, for which we employ the idea of a cellular string.
+
+\begin{defn}\label{Cellular String}
+  In a framed polytope $P$, a \emph{cellular $k$-string} is a sequence of faces $F_1, F_2, \ldots, F_m \subseteq P$ such that $t_k(F_i) \cap s_k(F_{i+1})$ is nonempty for all $i$.
+\end{defn}
+
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[t]{0.45\textwidth}
+  \centering
+\begin{tikzpicture} [scale = 1.5]
+  \coordinate (b) at (0, 0);
+  \coordinate (l1) at (-1.2, 1);
+  \coordinate (l3) at (1.2,1);
+  \coordinate (u1) at (-1.2,2);
+  \coordinate (l2) at (0,1);
+  \coordinate (u2) at (0,2);
+  \coordinate (u3) at (1.2,2);
+  \coordinate (t) at (0, 3);
+  \draw[fill = green, opacity = 0.3] (t) to (u1) to (l2) to (u3) to (t);
+  \draw[line width = .1cm,green, opacity = 0.3] (l2) to (b);
+  \draw (b) to (l2) to (u1) to (t) to (u3) to (l3) to (b) to (l1);
+  \draw[thick, blue] (l2) to (u3) to (t);
+  \draw[thick, red] (l2) to (u1) to (t);
+  \draw[dashed] (l1) to (u2) to (t);
+  \draw (l1) to (u1);
+  \draw[dashed] (l3) to (u2);
+
+  \node[circle, fill = blue, inner sep = 0pt, minimum size = 0.15cm] at (l2);
+  \node[below,circle, fill = red, inner sep = 0pt, minimum size = 0.15cm] at (l2);
+  \node[circle, fill = red, inner sep = 0pt, minimum size = 0.15cm] at (t);
+  \node[circle, fill = blue, inner sep = 0pt, minimum size = 0.15cm] at (b);
+
+  %\node at (Y) [below left] {$a$};
+  %\node at (Z) [above] {$b$};
+  %\node at (W) [right] {$c$};
+  %\draw[->] (X) edge[bend left = 0] node (f) [above, pos=0.5] {$f$}  (Y);
+  %\draw[->, red] (Z) edge[bend right = 0] node (h) [right, pos=0.2] {}  (Y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(f)!.5!(Z)$)!.5cm!(f)$) to node [above right, pos = 0.5] {$\a$}($($(f)!.5!(Z)$)!.2cm!(Z)$) ;
+  %\draw[-] (Z) to[bend right = 0]  node (i) [above right, pos = 0.5] {} (W);
+  %\draw[-] (Y) to[bend left = 0]  node (B) [below, pos = 0.5] {} (W);
+  %\draw[-] (Z) to[bend right = 0]  node (A) [above left, pos = 0.5] {} (y);
+  %\draw[-{implies[]},double distance = 1.5pt] ($($(Y)!.5!(i)$)!.5cm!(Y)$) to node [above right, pos = 0.6] {$\b$}($($(Y)!.5!(i)$)!.75cm!(i)$) ;
+
+ \draw[->] (-2, 2.5) to node [pos = 0.5, left] {$e_1$} (-2, 1.75);
+ \draw[->] (-2, 2.5) to node [pos = 0.5, above] {$e_2$} (-1.25, 2.5);
+  
+  %\draw[|->] (.5, -.75) to node[pos = 0.5, left] {$\pi_1$} (.5, -2);
+
+  %\draw[->] (-2, -2.5) to node [pos = 0.5, below] {$e_1$} (-1, -2.5);
+
+%  \node[circle, fill = black, inner sep = 0pt, minimum size = 0.1cm] at (b);
+%  \node[circle, fill = blue, inner sep = 0pt, minimum size = 0.1cm] at (c);
+\end{tikzpicture}
+\caption{Cellular $0$-string}
+\end{subfigure}%
+\qquad%
+\begin{subfigure}[t]{0.45\textwidth}
+\centering
+\begin{tikzpicture} [scale = 1.5]
+  \coordinate (b) at (0, 0);
+  \coordinate (l1) at (-1.2, 1);
+  \coordinate (l3) at (1.2,1);
+  \coordinate (u1) at (-1.2,2);
+  \coordinate (l2) at (0,1);
+  \coordinate (u2) at (0,2);
+  \coordinate (u3) at (1.2,2);
+  \coordinate (t) at (0, 3);
+  \draw[fill = green, opacity = 0.3] (t) to (u1) to (l2) to (u3) to (t);
+  \draw[fill = green, opacity = 0.3] (u3) to (l3) to (b) to (l2) to (u3);
+
+  \draw (b) to (l2) to (u1) to (t) to (u3) to (l3) to (b) to (l1);
+
+  \draw[thick, red] (b) to (0, 0.975) to (1.2, 1.975);
+  \draw[thick, blue] (l2) to (u3) to (t);
+  \draw[thick, blue] (u3) to (l3) to (b);
+  \draw[thick, red] (l2) to (u1) to (t);
+  \draw[dashed] (l1) to (u2) to (t);
+  \draw (l1) to (u1);
+  \draw[dashed] (l3) to (u2);
+
+
+\end{tikzpicture} 
+
+\caption{Cellular $1$-string}
+\end{subfigure}
+
+\label{fig:cubes}
+\caption{Examples of cellular strings in $C_3$}
+\end{figure}
+
+Notice that this requires all $F_i$ to have dimension greater than $k$.
+Consider the cube $C_3$ with the frame given by the standard ordered basis for $\RR^3$.
+A cellular $0$-string can consist of a number of edges strung together, but we can also have a facet which has its $0$-target at some vertex $v$.
+If there is an edge with source $v$, we can have a string which consists of a $2$-face and a $1$-face, as seen in \cref{fig:cubes}.
+
+Our notion of cellular strings allows us to characterize loops in our polytopes.
+
+\begin{defn}\label{Cellular Loop}
+  A \emph{cellular loop} is a cellular string which contains a loop i.e., there exist is some $i \neq j$ such that $F_i = F_j$.
+\end{defn}
+
+With this definition, we prove the following theorem
+\begin{thm}
+  The chain complex $C(P, \b)$ is a Steiner diagram if and only if $P$ contains no cellular loops.
+\end{thm}
+\begin{proof}
+  By \cref{thm:unital} we know that $C(P, \b)$ has a unital basis given by the faces of $P$, so it remains to show that the basis is loop-free if and only if $P$ contains no cellular loops (with respect to the frame $\b$).
+  Recall that $C(P, \b)$ is loop-free if the relation $<_k$ is antisymmetric for all $k$, and that $<_k$ was defined $b <_k b'$ if and only if a basis element of $C_k$ is shared by $\partial^+(b)$ and $\partial^-(b')$.
+  Because we defined $\partial^+(b) = t(b)$, and $\partial^{-}(b') = s(b')$, there is a bijection between cellular $k$-strings admitted by $P$ and lists of basis vectors which are fully ordered by $<_k$.
+  This demonstrates that the existence of a cellular $k$-loop implies $<_k$ fails antisymmetry, and the lack of such a loop guarantees antisymmetry.
+  \footnote{
+    A similar statement can be made about strong loop-freeness, and the absence of inhomogeneous cellular loops in $P$. 
+    The primary difference is that both of these allow elements in a loop to subsume one another, we redefine $<_k$ to say $b <_k b'$ if $b \supseteq \partial^{-}(b')$ or $\partial^+(b) \subseteq b'$ and say that our basis is strongly-loop free if the transitive closure of $<_k$ is antisymmetric. 
+    We also define inhomogenous celular strings such that $F_i \subset s(F_{i+1})$ or $t(F_i) \supset F_{i+1}$. 
+    It can be show that these notions of loops extend our existing notions, and the theorem above relates inhomogenous cellular loops and the strongly-loop free condition as we would hope.
+  }
+\end{proof}
+
+
+TODO HERE
+
+Now work through the example of the crosspolytope giving us a cellular loop. 
+In \cite{LaplanteET25} they prove that polytopes of dimension $<3$ cannot admit cellular loops, but I don't think I will include it unless I have lots of space.
+
+
+\section{Proof that there exist framed polytopes which do not give a diagram}
+\begin{thm} \label{first}
+  For $d \geq 4$, there exist framed $d$-polytopes which do not give a Steiner diagram
+\end{thm}
+Present the example of their special $5$-simplex and it's cellular loop under the standard frame.
+This one isn't too terrible to work through, but is worth stealing their picture and maybe adding an extra step of illustration showing the relationship between the sources and targets of the triangles.
+
+If possible I would like to show the pasting diagram that is generated by this, but I will need to figure out what it actually looks like.
+They have another example - a cellular $2$-loop on a $6$-simplex, which they say is a relative of the \emph{mother of all examples}.
+I don't know if I will work this $6$-simplex, but I certainly need to know what the heck the mother of all examples is.
+
+They also do a bunch of work to show how you can take a polytope with a $k$-loop and build one with a $k+1$-loop. Will also probably exclude this.
+
+\section{Proof that there exists polytopes for which no frame gives a diagram}
+\begin{thm} \label{Second}
+  There exist polytopes for which no choice of orientation yields a frame that gives rise to a Steiner diagram
+\end{thm}
+
+In this section we build a couple of operations on polytopes and then use them to construct a polytope which has no suitable frame.
+
+\subsection{Flattening}
+  This operation takes a polytope with some set of frames that are $P$-equivalent and scales it by some small vector $\vep$ so that the ranges of vectors which give us $P$-equivalent frames are larger. 
+  Proof is just a bunch of derivative math, including a figure is much more useful, illustrate a flattened shape alongside the wider range of vectors giving a particular frame.
+
+\subsection{Squashing}
+This operation glues one polytope $P$ onto a face $F$ of a polytope $Q$ such that all of the targets of $P$ remain faces of the resulting polytope, and all faces of $Q$ excluding $F$ remain faces. First prove or reference a lemma about when we can squash, include a picture of the operation, and work out why it preserves cellular loops.
+
+\subsection{Stellar Subdivisions} 
+I think these are in Zeigler, have not gotten to this section yet.
+
+\subsection{Construction} \label{construction}
+\begin{proof}[proof of \cref{Second}]
+  The idea is that we start with a polytope that has a $k<d-2$ loop and flatten it so that it covers a pretty wide range of the possible bases (we use $\delta = \frac{1}{2 \sqrt{d}})$. 
+  Need to figure out why they choose this $\delta$.
+
+  Then the idea is that for any basis, we can permute it so that it gives us the frame from above.
+  To capture all possible bases, take every permutation of our flattened polytope and squash them all together. 
+  We squash them onto a stellar subdivision of a simplex (for some reason).
+
+\end{proof}
+
+
+\section{Questions/Forecasted Challenges}
+I have not yet cracked \cref{Orientation}, so I will need to work out why it matches the intuition. 
+Figuring out why the construction in \cref{construction} requires the particular $\delta$ and the simplex subdivision could also be a bit tricky.
+The particulars of taking a framed polytope and getting a sterner diagram are also not clear to me yet.
+
+The hardest part of the content seems to be figuring out what is going on with pasting diagrams.
+There seem to be a number of formalizations, and my plan is to stick with \cite{LaplanteET25} in using the definition from \cite{Steiner04}.
+I have been finding this paper pretty tough.
+
+I have left out the proof that framed polytopes give Steiner diagrams, maybe it should go before section $4$?
+The important result is that we get a diagram iff there are no cellular loops.
+
+
+
+\iffalse
+\section{Polytopes as Pasting Diagrams}
+In their (now-disproved) attempt to address Grothendieck's homotopy hypothesis, Soviet mathematicians Krapanov and Voevodsky observe that pasting diagrams (poorly defined at the time of their work) grow to resemble polytopes as we move to higher categories.
+This leads them to conjecture (allegedly) that every polytope, together with some orientation information, gives rise to a pasting diagram.
+A recent preprint \cite{FramedPolytopes} disproves this conjecture in a series of steps I hope to explore and explain in my final project.
+That this is based on yet-unpublished work is perhaps a cause of mild concern (?), but the authors seem to be legitimate.
+
+I plan to begin with a discussion of how pasting diagrams arise, how they relate to Steiner diagrams, and why they start to look like polytopes - the intuition that lead to the conjecture.
+Then I will give a formal treatment to the conjecture, defining framed polytopes, cellular strings, and cellular loops.
+With these concepts set up, I will dig into the proofs from \cite{FramedPolytopes} that there exist polytopes with frames that do not give rise to a Steiner diagram and that there exist polytopes for which a Steiner diagram does not arise for \emph{any} choice of frame.
+
+There is quite a lot here in terms of category theoretic business that is not super related to our polytopes class, so I will try to keep the discussion of that to a minimum and spend the bulk of the mathematical writing on the proofs regarding existence of loops in cellular strings.
+A detail I may or may not track down is the actual conjecture from Krapanov and Voevodsky, it gets stated in \cite{FramedPolytopes} but the paper they cite does not appear to actually contain the conjecture
+\footnote{its also just a bizarre bit of writing, I guess an older style of mathematics? Heavy on the ``proof: obvious"}.
+I also know that Krapanov and Voevodsky's proof of the homotopy hypothesis was disproved long before the preprint I am reading, so I will have to look into if this conjecture matters at all for their proof or if it just arose out of that historical context.
+
+The bulk of the material will come from \cite{FramedPolytopes}, although I will likely explore \cite{SovietGuys} to figure out where the conjecture arose, and hopefully \cite{CatInContext} will answer any category-theoretic questions that come up.
+It will also be helpful to take a look at \cite{Steiner} and \cite{Johnson} for definitions of pasting diagrams.
+\fi
+\subsection*{Disclosure} No "AI" use yet! 
+
+\iffalse
+\section{How to label and reference}\label{label}
+
+You can use labels to reference different environments, that way, as you edit your paper you don't have to go and change back all the numbering.
+
+\begin{defn}\label{emph}
+A \emph{definition} is the formal statement of the meaning or significance of a word, phrase, idiom, etc., as found in dictionaries. Use $\backslash${\tt emph} to emphasize the term that is being defined. 
+\end{defn}
+
+\begin{thm}[Brouwer]\label{main}
+Here is a statement.
+\end{thm}
+
+If you are not going to prove the statement right away
+
+\begin{proof}[Proof of \cref{main}]
+My proof.
+\end{proof}
+
+If you want to refer to \cref{main} you can do it by typing $\backslash${\tt cref} or $\backslash${\tt ref} - depending on what you want. 
+
+\section{How to cite}\label{citations}
+
+
+The standard way to cite is to use $\backslash${\tt cite\{Ziegler\}} to get \cite{Ziegler}.
+
+If you want to point to a specific result in Ziegler (which you should whenever possible), then you can use $\backslash${\tt cite[Theorem 2.1]\{Ziegler\}} to get \cite[Theorem 2.1]{Ziegler}.
+
+Finally if you are simultaneously citing several sources, just type $\backslash${\tt cite\{Ziegler,Santos\}} to get \cite{Ziegler,Santos}.
+
+\cite{KPR}
+\fi
+\nocite{*}
+
+\printbibliography
+
+
+\end{document}
+
+
